@@ -1,28 +1,16 @@
-# ПИС — ЛР №3
+# Лабораторная работа №3
 
-Джума Даниэль Анасович, БСТ2355.
+Создал модель Article и архив. Три записи добавил через /admin/. Скрипт sqlite_practice.py меняет две записи и добавляет ещё одну.
 
+## Запуск
 
-В админке создайте три статьи: «Тропа у реки», «Старая станция» и «Сосновая поляна»,
-заполните автора и текст. Затем запустите `python sqlite_practice.py --author ИМЯ`.
-Скрипт меняет текст первой, переименовывает вторую и добавляет ещё одну.
-Архив на / строится по текущим данным базы.
-
-## Как запустить
-
-Python 3.12 и Django 5.2. Создайте окружение: `python -m venv .venv`.
-Активируйте его с помощью `.venv\Scripts\activate.bat` в cmd,
-`.venv\Scripts\Activate.ps1` в PowerShell или `source .venv/bin/activate` в Linux.
-
-```text
+```
 python -m pip install -r requirements.txt
 python manage.py migrate
+python manage.py createsuperuser
 python manage.py runserver
 ```
 
-Откройте http://127.0.0.1:8000/. Для входа в /admin/ создайте
-суперпользователя командой `python manage.py createsuperuser`.
-SQLite создаётся локально при миграции.
+Откройте http://127.0.0.1:8000/.
 
-Для быстрого просмотра после миграций можно выполнить `python manage.py seed_demo`.
-Команда создаёт три демонстрационные статьи без пароля и прав администратора у их автора.
+Для проверки SQLite добавьте записи «Тропа у реки», «Старая станция» и ещё одну статью. Затем выполните `python sqlite_practice.py --author ИМЯ_ПОЛЬЗОВАТЕЛЯ`.
